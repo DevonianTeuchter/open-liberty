@@ -25,6 +25,7 @@ import java.util.WeakHashMap;
 import java.util.concurrent.ConcurrentLinkedQueue;
 import java.util.concurrent.locks.Lock;
 import java.util.concurrent.locks.ReentrantLock;
+import java.util.logging.LogRecord;
 
 import com.ibm.websphere.ras.annotation.TraceOptions;
 import com.ibm.ws.logging.ResourceBundleSupport;
@@ -494,7 +495,7 @@ public class Tr {
     /**
      * Print the provided translated message if the input trace component allows
      * audit level messages.
-     * 
+     *
      * @param tc
      *            the non-null <code>TraceComponent</code> the event is
      *            associated with.
@@ -507,9 +508,10 @@ public class Tr {
      *            text in the message. The number of objects passed must equal
      *            the number of substitution parameters the message expects.
      *            Null is tolerated.
+     * @return the LogRecord that was created and published, or null if logging is disabled
      */
-    public static final void audit(TraceComponent tc, String msgKey, Object... objs) {
-        TrConfigurator.getDelegate().audit(tc, msgKey, objs);
+    public static final LogRecord audit(TraceComponent tc, String msgKey, Object... objs) {
+        return TrConfigurator.getDelegate().audit(tc, msgKey, objs);
     }
 
     /**
@@ -614,7 +616,7 @@ public class Tr {
     /**
      * Print the provided translated message if the input trace component allows
      * error level messages.
-     * 
+     *
      * @param tc
      *            the non-null <code>TraceComponent</code> the event is
      *            associated with.
@@ -627,9 +629,10 @@ public class Tr {
      *            text in the message. The number of objects passed must equal
      *            the number of substitution parameters the message expects.
      *            Null is tolerated.
+     * @return the LogRecord that was created and published, or null if logging is disabled
      */
-    public static final void error(TraceComponent tc, String msgKey, Object... objs) {
-        TrConfigurator.getDelegate().error(tc, msgKey, objs);
+    public static final LogRecord error(TraceComponent tc, String msgKey, Object... objs) {
+        return TrConfigurator.getDelegate().error(tc, msgKey, objs);
     }
 
     /**
@@ -740,7 +743,7 @@ public class Tr {
     /**
      * Print the provided translated message if the input trace component allows
      * fatal level messages.
-     * 
+     *
      * @param tc
      *            the non-null <code>TraceComponent</code> the event is
      *            associated with.
@@ -753,15 +756,16 @@ public class Tr {
      *            text in the message. The number of objects passed must equal
      *            the number of substitution parameters the message expects.
      *            Null is tolerated.
+     * @return the LogRecord that was created and published, or null if logging is disabled
      */
-    public static final void fatal(TraceComponent tc, String msgKey, Object... objs) {
-        TrConfigurator.getDelegate().fatal(tc, msgKey, objs);
+    public static final LogRecord fatal(TraceComponent tc, String msgKey, Object... objs) {
+        return TrConfigurator.getDelegate().fatal(tc, msgKey, objs);
     }
 
     /**
      * Print the provided translated message if the input trace component allows
      * info level messages.
-     * 
+     *
      * @param tc
      *            the non-null <code>TraceComponent</code> the event is
      *            associated with.
@@ -774,15 +778,16 @@ public class Tr {
      *            text in the message. The number of objects passed must equal
      *            the number of substitution parameters the message expects.
      *            Null is tolerated.
+     * @return the LogRecord that was created and published, or null if logging is disabled
      */
-    public static final void info(TraceComponent tc, String msgKey, Object... objs) {
-        TrConfigurator.getDelegate().info(tc, msgKey, objs);
+    public static final LogRecord info(TraceComponent tc, String msgKey, Object... objs) {
+        return TrConfigurator.getDelegate().info(tc, msgKey, objs);
     }
 
     /**
      * Print the provided translated message if the input trace component allows
      * warning level messages.
-     * 
+     *
      * @param tc
      *            the non-null <code>TraceComponent</code> the event is
      *            associated with.
@@ -795,9 +800,10 @@ public class Tr {
      *            text in the message. The number of objects passed must equal
      *            the number of substitution parameters the message expects.
      *            Null is tolerated.
+     * @return the LogRecord that was created and published, or null if logging is disabled
      */
-    public static final void warning(TraceComponent tc, String msgKey, Object... objs) {
-        TrConfigurator.getDelegate().warning(tc, msgKey, objs);
+    public static final LogRecord warning(TraceComponent tc, String msgKey, Object... objs) {
+        return TrConfigurator.getDelegate().warning(tc, msgKey, objs);
     }
 
     /**

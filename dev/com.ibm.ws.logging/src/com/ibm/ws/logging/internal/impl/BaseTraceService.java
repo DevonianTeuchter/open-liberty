@@ -876,33 +876,38 @@ public class BaseTraceService implements TrService {
     }
 
     @Override
-    public void info(TraceComponent tc, String msgKey, Object... o) {
+    public LogRecord info(TraceComponent tc, String msgKey, Object... o) {
         LogRecord logRecord = WsLogRecord.createWsLogRecord(tc, Level.INFO, msgKey, o);
         publishLogRecord(logRecord);
+        return logRecord;
     }
 
     @Override
-    public void audit(TraceComponent tc, String msgKey, Object... o) {
+    public LogRecord audit(TraceComponent tc, String msgKey, Object... o) {
         LogRecord logRecord = WsLogRecord.createWsLogRecord(tc, WsLevel.AUDIT, msgKey, o);
         publishLogRecord(logRecord);
+        return logRecord;
     }
 
     @Override
-    public void warning(TraceComponent tc, String msgKey, Object... o) {
+    public LogRecord warning(TraceComponent tc, String msgKey, Object... o) {
         LogRecord logRecord = WsLogRecord.createWsLogRecord(tc, Level.WARNING, msgKey, o);
         publishLogRecord(logRecord);
+        return logRecord;
     }
 
     @Override
-    public void error(TraceComponent tc, String msgKey, Object... o) {
+    public LogRecord error(TraceComponent tc, String msgKey, Object... o) {
         LogRecord logRecord = WsLogRecord.createWsLogRecord(tc, WsLevel.ERROR, msgKey, o);
         publishLogRecord(logRecord);
+        return logRecord;
     }
 
     @Override
-    public void fatal(TraceComponent tc, String msgKey, Object... o) {
-        WsLogRecord logRecord = WsLogRecord.createWsLogRecord(tc, WsLevel.FATAL, msgKey, o);
+    public LogRecord fatal(TraceComponent tc, String msgKey, Object... o) {
+        LogRecord logRecord = WsLogRecord.createWsLogRecord(tc, WsLevel.FATAL, msgKey, o);
         publishLogRecord(logRecord);
+        return logRecord;
     }
 
     @Override
@@ -1172,6 +1177,12 @@ public class BaseTraceService implements TrService {
 
         if (levelValue >= Level.INFO.intValue()) {
             formattedMsg = formatter.formatMessage(logRecord);
+            
+            // Store the formatted message in the LogRecord for later retrieval
+            if (logRecord instanceof WsLogRecord) {
+                ((WsLogRecord) logRecord).setFormattedMessage(formattedMsg);
+            }
+            
             formattedVerboseMsg = formatter.formatVerboseMessage(logRecord, formattedMsg);
 
             if (externalMessageRouter.get() != null) {

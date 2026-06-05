@@ -23,7 +23,7 @@ import com.ibm.wsspi.logprovider.TrService;
 
 public class DisabledTraceService implements TrService {
     @Override
-    public void audit(TraceComponent tc, String s, Object... o) {}
+    public LogRecord audit(TraceComponent tc, String s, Object... o) { return null; }
 
     @Override
     public void debug(TraceComponent tc, String s, Object... o) {}
@@ -41,7 +41,7 @@ public class DisabledTraceService implements TrService {
     public void entry(TraceComponent tc, Object id, String s, Object... o) {}
 
     @Override
-    public void error(TraceComponent tc, String s, Object... o) {}
+    public LogRecord error(TraceComponent tc, String s, Object... o) { return null; }
 
     @Override
     public void event(TraceComponent tc, String s, Object... o) {}
@@ -62,10 +62,10 @@ public class DisabledTraceService implements TrService {
     public void exit(TraceComponent tc, Object id, String s, Object o) {}
 
     @Override
-    public void fatal(TraceComponent tc, String s, Object... o) {}
+    public LogRecord fatal(TraceComponent tc, String s, Object... o) { return null; }
 
     @Override
-    public void info(TraceComponent tc, String s, Object... o) {}
+    public LogRecord info(TraceComponent tc, String s, Object... o) { return null; }
 
     @Override
     public void init(LogProviderConfig config) {}
@@ -77,7 +77,7 @@ public class DisabledTraceService implements TrService {
     public void stop() {}
 
     @Override
-    public void warning(TraceComponent tc, String s, Object... o) {}
+    public LogRecord warning(TraceComponent tc, String s, Object... o) { return null; }
 
     @Override
     public void update(LogProviderConfig config) {}

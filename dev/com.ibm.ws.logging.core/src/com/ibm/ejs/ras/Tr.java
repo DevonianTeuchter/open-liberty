@@ -13,6 +13,8 @@
 
 package com.ibm.ejs.ras;
 
+import java.util.logging.LogRecord;
+
 import com.ibm.ws.logging.internal.StackFinder;
 
 /**
@@ -156,27 +158,29 @@ public class Tr {
     /**
      * Print the provided message if the input trace component allows audit
      * level messages.
-     * 
+     *
      * @param tc
      * @param msg
+     * @return the LogRecord that was created and published, or null if logging is disabled
      */
-    public static final void audit(TraceComponent tc, String msg) {
-        com.ibm.websphere.ras.Tr.audit(tc, msg);
+    public static final LogRecord audit(TraceComponent tc, String msg) {
+        return com.ibm.websphere.ras.Tr.audit(tc, msg);
     }
 
     /**
      * Print the provided message if the input trace component allows audit
      * level messages.
-     * 
+     *
      * @param tc
      * @param msg
      * @param obj
+     * @return the LogRecord that was created and published, or null if logging is disabled
      */
-    public static final void audit(TraceComponent tc, String msg, Object obj) {
+    public static final LogRecord audit(TraceComponent tc, String msg, Object obj) {
         if (obj != null && obj instanceof Object[]) {
-            com.ibm.websphere.ras.Tr.audit(tc, msg, (Object[]) obj);
+            return com.ibm.websphere.ras.Tr.audit(tc, msg, (Object[]) obj);
         } else {
-            com.ibm.websphere.ras.Tr.audit(tc, msg, obj);
+            return com.ibm.websphere.ras.Tr.audit(tc, msg, obj);
         }
     }
 
@@ -264,27 +268,29 @@ public class Tr {
     /**
      * Print the provided message if the input trace component allows error
      * level messages.
-     * 
+     *
      * @param tc
      * @param msg
+     * @return the LogRecord that was created and published, or null if logging is disabled
      */
-    public static final void error(TraceComponent tc, String msg) {
-        com.ibm.websphere.ras.Tr.error(tc, msg);
+    public static final LogRecord error(TraceComponent tc, String msg) {
+        return com.ibm.websphere.ras.Tr.error(tc, msg);
     }
 
     /**
      * Print the provided message if the input trace component allows error
      * level messages.
-     * 
+     *
      * @param tc
      * @param msg
      * @param obj
+     * @return the LogRecord that was created and published, or null if logging is disabled
      */
-    public static final void error(TraceComponent tc, String msg, Object obj) {
+    public static final LogRecord error(TraceComponent tc, String msg, Object obj) {
         if (obj != null && obj instanceof Object[]) {
-            com.ibm.websphere.ras.Tr.error(tc, msg, (Object[]) obj);
+            return com.ibm.websphere.ras.Tr.error(tc, msg, (Object[]) obj);
         } else {
-            com.ibm.websphere.ras.Tr.error(tc, msg, obj);
+            return com.ibm.websphere.ras.Tr.error(tc, msg, obj);
         }
     }
 
@@ -341,54 +347,58 @@ public class Tr {
     /**
      * Print the provided message if the input trace component allows fatal
      * level messages.
-     * 
+     *
      * @param tc
      * @param msg
+     * @return the LogRecord that was created and published, or null if logging is disabled
      */
-    public static final void fatal(TraceComponent tc, String msg) {
-        com.ibm.websphere.ras.Tr.fatal(tc, msg);
+    public static final LogRecord fatal(TraceComponent tc, String msg) {
+        return com.ibm.websphere.ras.Tr.fatal(tc, msg);
     }
 
     /**
      * Print the provided message if the input trace component allows fatal
      * level messages.
-     * 
+     *
      * @param tc
      * @param msg
      * @param obj
+     * @return the LogRecord that was created and published, or null if logging is disabled
      */
-    public static final void fatal(TraceComponent tc, String msg, Object obj) {
+    public static final LogRecord fatal(TraceComponent tc, String msg, Object obj) {
         if (obj != null && obj instanceof Object[]) {
-            com.ibm.websphere.ras.Tr.fatal(tc, msg, (Object[]) obj);
+            return com.ibm.websphere.ras.Tr.fatal(tc, msg, (Object[]) obj);
         } else {
-            com.ibm.websphere.ras.Tr.fatal(tc, msg, obj);
+            return com.ibm.websphere.ras.Tr.fatal(tc, msg, obj);
         }
     }
 
     /**
      * Print the provided message if the input trace component allows info level
      * messages.
-     * 
+     *
      * @param tc
      * @param msg
+     * @return the LogRecord that was created and published, or null if logging is disabled
      */
-    public static final void info(TraceComponent tc, String msg) {
-        com.ibm.websphere.ras.Tr.info(tc, msg);
+    public static final LogRecord info(TraceComponent tc, String msg) {
+        return com.ibm.websphere.ras.Tr.info(tc, msg);
     }
 
     /**
      * Print the provided message if the input trace component allows info level
      * messages.
-     * 
+     *
      * @param tc
      * @param msg
      * @param obj
+     * @return the LogRecord that was created and published, or null if logging is disabled
      */
-    public static final void info(TraceComponent tc, String msg, Object obj) {
+    public static final LogRecord info(TraceComponent tc, String msg, Object obj) {
         if (obj != null && obj instanceof Object[]) {
-            com.ibm.websphere.ras.Tr.info(tc, msg, (Object[]) obj);
+            return com.ibm.websphere.ras.Tr.info(tc, msg, (Object[]) obj);
         } else {
-            com.ibm.websphere.ras.Tr.info(tc, msg, obj);
+            return com.ibm.websphere.ras.Tr.info(tc, msg, obj);
         }
     }
 
@@ -424,27 +434,29 @@ public class Tr {
     /**
      * Print the provided message if the input trace component allows warning
      * level messages.
-     * 
+     *
      * @param tc
      * @param msg
+     * @return the LogRecord that was created and published, or null if logging is disabled
      */
-    public static final void warning(TraceComponent tc, String msg) {
-        com.ibm.websphere.ras.Tr.warning(tc, msg);
+    public static final LogRecord warning(TraceComponent tc, String msg) {
+        return com.ibm.websphere.ras.Tr.warning(tc, msg);
     }
 
     /**
      * Print the provided message if the input trace component allows warning
      * level messages.
-     * 
+     *
      * @param tc
      * @param msg
      * @param obj
+     * @return the LogRecord that was created and published, or null if logging is disabled
      */
-    public static final void warning(TraceComponent tc, String msg, Object obj) {
+    public static final LogRecord warning(TraceComponent tc, String msg, Object obj) {
         if (obj != null && obj instanceof Object[]) {
-            com.ibm.websphere.ras.Tr.warning(tc, msg, (Object[]) obj);
+            return com.ibm.websphere.ras.Tr.warning(tc, msg, (Object[]) obj);
         } else {
-            com.ibm.websphere.ras.Tr.warning(tc, msg, obj);
+            return com.ibm.websphere.ras.Tr.warning(tc, msg, obj);
         }
     }
 

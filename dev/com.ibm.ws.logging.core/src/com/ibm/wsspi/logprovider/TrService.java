@@ -36,12 +36,13 @@ public interface TrService {
     /**
      * Print the input message and arguments if the provided trace component
      * allows audit level tracing.
-     * 
+     *
      * @param tc
      * @param msg
      * @param args
+     * @return the LogRecord that was created and published
      */
-    void audit(TraceComponent tc, String msg, Object... args);
+    LogRecord audit(TraceComponent tc, String msg, Object... args);
 
     /**
      * Print the input message and arguments if the provided trace component
@@ -80,12 +81,13 @@ public interface TrService {
     /**
      * Print the input message and arguments if the provided trace component
      * allows error level tracing.
-     * 
+     *
      * @param tc
      * @param msg
      * @param args
+     * @return the LogRecord that was created and published
      */
-    void error(TraceComponent tc, String msg, Object... args);
+    LogRecord error(TraceComponent tc, String msg, Object... args);
 
     /**
      * Print the input message and arguments if the provided trace component
@@ -118,22 +120,24 @@ public interface TrService {
     /**
      * Print the input message and arguments if the provided trace component
      * allows fatal level tracing.
-     * 
+     *
      * @param tc
      * @param msg
      * @param args
+     * @return the LogRecord that was created and published
      */
-    void fatal(TraceComponent tc, String msg, Object... args);
+    LogRecord fatal(TraceComponent tc, String msg, Object... args);
 
     /**
      * Print the input message and arguments if the provided trace component
      * allows info level tracing.
-     * 
+     *
      * @param tc
      * @param msg
      * @param args
+     * @return the LogRecord that was created and published
      */
-    void info(TraceComponent tc, String msg, Object... args);
+    LogRecord info(TraceComponent tc, String msg, Object... args);
 
     /**
      * Register a new trace component with the service.
@@ -145,12 +149,13 @@ public interface TrService {
     /**
      * Print the input message and arguments if the provided trace component
      * allows warning level tracing.
-     * 
+     *
      * @param tc
      * @param msg
      * @param args
+     * @return the LogRecord that was created and published
      */
-    void warning(TraceComponent tc, String msg, Object... args);
+    LogRecord warning(TraceComponent tc, String msg, Object... args);
 
     /**
      * Stop delegate service
