@@ -25,6 +25,7 @@ import io.openliberty.microprofile.openapi20.fat.deployments.MergeConfigServerXM
 import io.openliberty.microprofile.openapi20.fat.deployments.MergeConfigTest;
 import io.openliberty.microprofile.openapi20.fat.deployments.MergeTest;
 import io.openliberty.microprofile.openapi20.fat.deployments.MergeWithServletTest;
+import io.openliberty.microprofile.openapi20.fat.deployments.SingleAppQueryParamTest;
 import io.openliberty.microprofile.openapi20.fat.deployments.StartupWarningMessagesTest;
 import io.openliberty.microprofile.openapi20.fat.deployments.ZOSConnectExtensionTest;
 import io.openliberty.microprofile.openapi20.fat.shutdown.ShutdownTest;
@@ -40,6 +41,7 @@ import io.openliberty.microprofile.openapi20.fat.version.OpenAPIVersionTest;
     MergeConfigBothTest.class,
     MergeTest.class,
     MergeWithServletTest.class,
+    SingleAppQueryParamTest.class,
     OpenAPIVersionTest.class,
     ShutdownTest.class,
     StartupWarningMessagesTest.class,
